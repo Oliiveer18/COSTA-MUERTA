@@ -1,6 +1,6 @@
 {
   "name": "costa-muerta",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Costa Muerta: juego web de supervivencia con zombis en una isla",
   "type": "module",

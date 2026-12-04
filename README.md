@@ -23,7 +23,7 @@ npm run build   # genera dist/costa-muerta.html
 | `src/soldier.js`, `zombie.js`, `foes.js`, `humans.js` | Personajes |
 | `src/ui.js`, `mapview.js`, `refview.js` | Interfaz y menús |
 | `src/audio.js`, `sounds.js`, `loops.js`, `kksnd.js`, `gulls.js` | Sonido |
-| `src/cloud.js`, `telem.js`, `bench.js` | Guardado en la nube y medición de rendimiento |
+| `src/cloud.js`, `telem.js`, `bench.js`, `toque.js` | Guardado en la nube y medición de rendimiento |
 
 El guardado en la nube y la medición automática solo funcionan en la versión publicada en Claude; fuera de ella la partida se guarda en el navegador.
 

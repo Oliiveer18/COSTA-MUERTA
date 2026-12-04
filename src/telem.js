@@ -1,7 +1,7 @@
 // rendimiento medido solo, mientras se juega: se acumula por lugar y momento y se guarda en la base de datos privada
 // del artefacto. No toca la partida ni la imagen; si la nube no esta disponible, no hace nada
-const BUILD='telem-1';
-export function createTelem(X){const{R,game,ui,W,st,G,HORDE,isAlive,nightK}=X;
+const BUILD='telem-2';
+export function createTelem(X){const{R,game,ui,W,st,G,HORDE,isAlive,nightK,toque}=X;
  let ref=null,old=[],B={},reports=[],t=0,since=0,dirty=false,busy=false,lastCalls=0;
  const id=Date.now();
  (async()=>{try{if(!window.claude?.use)return;const[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;const u=await user.id();if(!u)return;
@@ -12,7 +12,7 @@ export function createTelem(X){const{R,game,ui,W,st,G,HORDE,isAlive,nightK}=X;
  async function flush(){if(!ref||busy||!dirty)return;busy=true;dirty=false;since=0;try{await ref.set({json:JSON.stringify(doc()),stamp:Date.now()})}catch(e){dirty=true}busy=false}
  function place(){const x=W.on?W.x:st.x,z=W.on?W.z:st.z;let best=-1,bd=45;G.sites.forEach((s,i)=>{const d=Math.hypot(s[0]-x,s[1]-z);if(d<bd){bd=d;best=i}});
   let n=0;for(const u of HORDE)if(isAlive(u)&&Math.hypot(u.Z.x-x,u.Z.z-z)<24)n++;
-  return(best<0?'campo':'sitio '+best)+'|'+(nightK()>.5?'noche':'dia')+'|'+(W.on?'a pie':'camioneta')+'|zombis '+(n===0?'0':n<4?'1-3':n<8?'4-7':'8+')}
+  return(best<0?'campo':'sitio '+best)+'|'+(nightK()>.5?'noche':'dia')+'|'+(W.on?'a pie':'camioneta')+'|zombis '+(n===0?'0':n<4?'1-3':n<8?'4-7':'8+')+(toque.hecho?'':'|sin toque')}
  let key='',kt=0;
  function sample(ms,js){if(!game.started||ui.isOpen()||document.hidden||ms>1000){kt=0;return}
   if(kt<=0){key=place();kt=500}kt-=ms;t+=ms;since+=ms;dirty=true;

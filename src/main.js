@@ -9,6 +9,7 @@ import {createGame} from './game.js';
 import {createUI} from './ui.js';
 import {createCloud} from './cloud.js';
 import {createTelem} from './telem.js';
+import {createToque} from './toque.js';
 import {createBench} from './bench.js';
 import {createProps} from './props.js';
 import {createCarPhys} from './carphys.js';
@@ -726,7 +727,8 @@ function warmUp(){frame(0,0);const back=[];S.traverse(o=>{back.push([o,o.visible
 function prebuild(){for(const k of ORDER){soldier.setGun(guns(WEAPONS[k].sid));soldier.setLaser(true)}soldier.setGun(guns(game.weapon().sid));
  for(let l=1;l<=3;l++)gear(l,l,l);gear(0,0,0);const back=[];for(const u of HORDE){back.push(u);if(back.length===1){for(const k in foes.TYPES)foes.apply(u,k);foes.apply(u,'walker')}}
  const husk=props.fx('husk',0,0,0);return()=>{props.remove(husk);soldier.setLaser(false)}}
-const telem=createTelem({R,game,ui,W,st,G,HORDE,isAlive,nightK:()=>nightK});
+const toque=createToque();
+const telem=createTelem({toque,R,game,ui,W,st,G,HORDE,isAlive,nightK:()=>nightK});
 const bench=createBench({report:t=>telem.report(t),car,S,gnd,SURF_OFF,humanRoot:me,game,ui,A,G,W,st,HORDE,H_,R,foes,props,spawnAt,isAlive,setOnFoot:v=>setOnFoot(v),mute:()=>{SFX.on=false;audio.tick(1);audio.tick(1)},unmute:()=>{SFX.on=ui.opt.sound}});A.bench=()=>bench.start('rapida');A.cost=()=>bench.start('coste');
 {const done=prebuild();warmUp();done()}ui.title();cloud.init().then(()=>ui.refreshTitle());
 addEventListener('pagehide',()=>game.save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.started){game.save();if(!ui.isOpen())ui.openPause()}});
