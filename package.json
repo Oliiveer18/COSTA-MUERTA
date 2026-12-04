@@ -1,0 +1,10 @@
+{
+  "name": "costa-muerta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Costa Muerta: juego web de supervivencia con zombis en una isla",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "three": "0.160.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
